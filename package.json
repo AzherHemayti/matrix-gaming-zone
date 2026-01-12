@@ -9,11 +9,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
+ "scripts": {
   "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
   "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
   "postinstall": "chmod +x node_modules/.bin/tailwindcss"
 }
+
 ,
   "keywords": [],
   "author": "",
