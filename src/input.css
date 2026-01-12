@@ -1,0 +1,252 @@
+@import "tailwindcss";
+* {
+  scroll-behavior: smooth;
+}
+/* Animated Humburger */
+@layer utilities {
+        .bg-gradient-teal-gray {
+          background: linear-gradient(to right, #2dd4bf, #1f2937);
+        }
+        .line-gradient {
+          background: linear-gradient(to bottom left, #1f2937, #2dd4bf);
+        }
+        .border-radius-custom {
+          border-radius: 100px 60px 100px 60px;
+        }
+      }
+
+      .hamburger:hover .line {
+        width: 35px;
+      }
+      .hamburger.active .line:nth-child(1) {
+        transform: rotate(-135deg);
+      }
+      .hamburger.active .line:nth-child(2) {
+        transform: scale(0);
+      }
+      .hamburger.active .line:nth-child(3) {
+        width: 40px;
+        transform: translateY(-15px) rotate(315deg);
+      }
+  
+/* Scroll up btn */
+#scrollToTop{
+border-radius:28% 10% 10% 47% / 51% 10% 12% 51%;
+}
+#scrollToTop:hover {
+    box-shadow: 3px 3px 5px 3px black;
+}
+#scrollToTop:active {
+    box-shadow: 1px 1px 0px 1px black;
+    transform: translateY(6px);
+}
+
+/* Icons  */
+i {
+    color: aqua;
+}
+
+/* Animated Hero Btn */
+    .hero_button {
+  font-size: 1.4em;
+  padding: 0.6em 0.8em;
+  border-radius: 0.5em;
+  border: none;
+background: black;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 2px 2px 3px #000000b4;
+}
+
+.animated_btn {
+  position: relative;
+  padding: 3px;
+  background: linear-gradient(90deg, #111828, #01ccec);
+  border-radius: 0.9em;
+  transition: all 0.4s ease;
+}
+
+.animated_btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 0.9em;
+  z-index: -10;
+  filter: blur(0);
+  transition: filter 0.4s ease;
+}
+
+.animated_btn:hover::before {
+  background: linear-gradient(90deg, #03a9f4, #1eb3f8);
+  filter: blur(1.2em);
+}
+.animated_btn:active::before {
+  filter: blur(0.2em);
+} 
+
+
+/* Curor Style */
+.cursor,
+.cursor2,
+.cursor3 {
+  position: fixed;
+  border-radius: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  pointer-events: none;
+  left: -100px;
+  top: 50%;
+  mix-blend-mode: difference;
+  -webkit-transition: all 300ms linear;
+  transition: all 300ms linear;
+}
+.cursor {
+  background-color: #fff;
+  height: 0;
+  width: 0;
+  z-index: 99999;
+}
+.cursor2,
+.cursor3 {
+  height: 40px;
+  width: 40px;
+  z-index: 99998;
+  -webkit-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
+}
+.cursor2.hover,
+.cursor3.hover {
+  -webkit-transform: scale(2) translateX(-25%) translateY(-25%);
+  transform: scale(2) translateX(-25%) translateY(-25%);
+  border: none;
+}
+.cursor2 {
+  border: 2px solid #fff;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.6);
+}
+
+/* Click Effect Styel */
+.pulse {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  z-index: 10000;
+  animation: effect 1s linear infinite;
+}
+@keyframes effect {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    width: 50px;
+    height: 50px;
+    opacity: 0;
+  }
+}
+
+/* Navbar Btn */
+
+.nav_btn.active{
+  --border-color: linear-gradient(-45deg, #2dd4bf, #1f2937, #1eb3f8);
+  --border-width: 0.125em;
+  --curve-size: 0.5em;
+  --blur: 30px;
+  --bg: #080312;
+  --color: #afffff;
+  color: var(--color);
+  cursor: pointer;
+  /* use position: relative; so that BG is only for .btn */
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-content: center;
+  padding: 0.5em 1.5em;
+  font-size: 17px;
+  border: 0;
+  text-transform: uppercase;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(
+    /* Top-left */ 0% var(--curve-size),
+    var(--curve-size) 0,
+    /* top-right */ 100% 0,
+    100% calc(100% - var(--curve-size)),
+    /* bottom-right 1 */ calc(100% - var(--curve-size)) 100%,
+    /* bottom-right 2 */ 0 100%
+  );
+  transition: color 250ms;
+}
+
+.nav_btn::after,
+.nav_btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.nav_btn::before{
+  background: var(--border-color);
+  background-size: 300% 300%;
+  animation: move-bg7234 5s ease infinite;
+  z-index: -2;
+}
+
+@keyframes move-bg7234 {
+  0% {
+    background-position: 31% 0%;
+  }
+
+  50% {
+    background-position: 70% 100%;
+  }
+
+  100% {
+    background-position: 31% 0%;
+  }
+}
+
+.nav_btn::after {
+  background: var(--bg);
+  z-index: -1;
+  clip-path: polygon(
+    /* Top-left */ var(--border-width)
+      calc(var(--curve-size) + var(--border-width) * 0.5),
+    calc(var(--curve-size) + var(--border-width) * 0.5) var(--border-width),
+    /* top-right */ calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    /* bottom-right 2 */ var(--border-width) calc(100% - var(--border-width))
+  );
+  transition: clip-path 500ms;
+}
+
+.nav_btn:where(:hover, :focus)::after {
+  clip-path: polygon(
+    /* Top-left */ calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    calc(100% - var(--border-width)) var(--border-width),
+    /* top-right */ calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    /* bottom-right 2 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width))
+  );
+  transition: 200ms;
+}
+
+.nav_btn:where(:hover, :focus) {
+  color: #fff;
+}
