@@ -10,10 +10,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
-    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
-    "postinstall": "chmod +x node_modules/.bin/tailwindcss"
-  },
+  "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+  "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
+  "postinstall": "chmod +x node_modules/.bin/tailwindcss"
+}
+,
   "keywords": [],
   "author": "",
   "license": "ISC",
