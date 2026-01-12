@@ -1,26 +1,24 @@
 {
+  "name": "matrix-gaming-zone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
+    "postinstall": "chmod +x node_modules/.bin/tailwindcss"
+  },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "gsap": "^3.14.2",
     "swiper": "^12.0.3",
     "tailwindcss": "^4.1.18"
   },
-  "name": "matrix-gaming-zone",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
- "scripts": {
-  "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
-  "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
-  "postinstall": "chmod +x node_modules/.bin/tailwindcss"
-}
-
-,
+  "devDependencies": {},
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AbdulWahabDeveloper786/Matrix-Gaming-Zone.git"
