@@ -11,10 +11,20 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
-    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify"
+    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
+    "postinstall": "chmod +x node_modules/.bin/tailwindcss"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdulWahabDeveloper786/Matrix-Gaming-Zone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AbdulWahabDeveloper786/Matrix-Gaming-Zone/issues"
+  },
+  "homepage": "https://github.com/AbdulWahabDeveloper786/Matrix-Gaming-Zone#readme"
 }
