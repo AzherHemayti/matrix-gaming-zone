@@ -5,9 +5,9 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
-    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify",
-    "postinstall": "chmod +x node_modules/.bin/tailwindcss"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.18",
@@ -15,7 +15,9 @@
     "swiper": "^12.0.3",
     "tailwindcss": "^4.1.18"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "vite": "^7.3.1"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
