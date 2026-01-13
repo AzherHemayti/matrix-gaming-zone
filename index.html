@@ -27,60 +27,8 @@
     <div class="cursor hidden lg:block " id="cursor"></div>
     <div class="cursor2 hidden lg:block" id="cursor2"></div>
     <div class="cursor3 hidden lg:block" id="cursor3"></div>
-  <!-- Preloader -->
-  <div id="preloader" class="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
-
-    <!-- Preloader Content -->
-    <div class="relative z-10 text-center preloader-content">
-      <!-- Logo/Title -->
-      <div class="flex items-center flex-col mb-8 preloader-logo">
-        <img class="w-70 h-80 relative top-15" src="/src/logo.png" alt="logo">
-        <h1 class="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-[#111828] via-[#01ccec] to-[#111828] bg-clip-text text-transparent mb-4">
-          Matrix Gaming Zone
-        </h1>
-        <div class="flex items-center justify-center space-x-2">
-          <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-          <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
-          <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
-        </div>
-      </div>
-
-      <!-- Progress Bar Container -->
-      <div class="w-full max-w-md mx-auto mb-6">
-        <!-- Progress Bar Background -->
-        <div class="relative h-2 bg-gray-800 rounded-full overflow-hidden border border-cyan-500/30 shadow-lg">
-          <!-- Animated Shimmer Effect -->
-          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent animate-shimmer"></div>
-          
-          <!-- Progress Bar Fill -->
-          <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 rounded-full transition-all duration-300 relative overflow-hidden" style="width: 0%;">
-            <!-- Glow Effect -->
-            <div class="absolute inset-0 bg-gradient-to-r from-cyan-400/0 via-cyan-300/50 to-cyan-400/0 animate-pulse"></div>
-            <!-- Moving Light Effect -->
-            <div class="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-slide-right"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Percentage Display -->
-      <div class="mb-4">
-        <span id="progressPercent" class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">0%</span>
-      </div>
-
-      <!-- Loading Text -->
-      <div class="text-gray-400 text-sm md:text-base preloader-text">
-        <span id="loadingText" class="inline-block">Loading Gaming Experience</span>
-        <span class="inline-block w-4 loading-dots">...</span>
-      </div>
-
-      <!-- Animated Gaming Icons -->
-      <div class="mt-8 flex items-center justify-center space-x-4 preloader-icons">
-        <div class="text-2xl md:text-3xl opacity-50 animate-bounce" style="animation-delay: 0s;"><i class="fa-brands fa-playstation  bg-gradient-to-r from-[#111828] via-[#111828] to-cyan-500 bg-clip-text text-transparent"></i></div>
-        <div class="text-2xl md:text-3xl opacity-50 animate-bounce" style="animation-delay: 0.2s;"><i class="fa-solid fa-gamepad  bg-gradient-to-r from-[#111828] via-[#111828] to-cyan-500 bg-clip-text text-transparent"></i></div>
-        <div class="text-2xl md:text-3xl opacity-50 animate-bounce" style="animation-delay: 0.4s;"><i class="fa-brands fa-xbox  bg-gradient-to-r from-[#111828] via-[#111828] to-cyan-500 bg-clip-text text-transparent"></i></div>
-      </div>
-    </div>
-  </div>
+  
+  <!-- PreLoader -->
 
   <!-- Main Content (Hidden initially) -->
   <div id="mainContent" class="opacity-0">
