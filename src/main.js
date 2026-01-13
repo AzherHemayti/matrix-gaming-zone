@@ -735,24 +735,6 @@ document.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
-// ============================================
-// PERFORMANCE OPTIMIZATION
-// ============================================
-// Throttle scroll events
-function throttle(func, wait) {
-  let timeout;
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout);
-      func(...args);
-    };
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-  };
-}
-
-// Apply throttling to scroll events
-window.addEventListener('scroll', throttle(highlightActiveSection, 100));
 
 // Disable Righ Click
 document.addEventListener("contextmenu", function (e) {

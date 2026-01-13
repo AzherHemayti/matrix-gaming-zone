@@ -2,6 +2,25 @@
 * {
   scroll-behavior: smooth;
 }
+/* Scrollbar style */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: auto;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(#111828, #01ccec);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.623);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: cyan;
+  }
+
 /* Animated Humburger */
 @layer utilities {
         .bg-gradient-teal-gray {
@@ -151,7 +170,7 @@ background: black;
   }
 }
 
-/* Navbar Btn */
+/* Animated Nav Btn */
 
 .nav_btn.active{
   --border-color: linear-gradient(-45deg, #2dd4bf, #1f2937, #1eb3f8);
@@ -170,7 +189,6 @@ background: black;
   padding: 0.5em 1.5em;
   font-size: 17px;
   border: 0;
-  text-transform: uppercase;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
   clip-path: polygon(
     /* Top-left */ 0% var(--curve-size),
@@ -181,6 +199,7 @@ background: black;
     /* bottom-right 2 */ 0 100%
   );
   transition: color 250ms;
+  transition: all 0.6s ease-in-out ;
 }
 
 .nav_btn::after,
@@ -249,4 +268,12 @@ background: black;
 
 .nav_btn:where(:hover, :focus) {
   color: #fff;
+}
+.nav_btn:hover {
+  transition: all ease .2s;
+  color:#01ccec;
+}
+
+nav ul li a {
+  padding: 0.5rem 0.9rem;
 }
