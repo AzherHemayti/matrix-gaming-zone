@@ -3,6 +3,197 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+// ============================================
+// PRELOADER - Progress Animation (0-100%)
+// ============================================
+let preloaderComplete = false;
+
+function initPreloader() {
+  const preloader = document.getElementById('preloader');
+  const progressBar = document.getElementById('progressBar');
+  const progressPercent = document.getElementById('progressPercent');
+  const loadingText = document.getElementById('loadingText');
+  const mainContent = document.getElementById('mainContent');
+  
+  if (!preloader || !progressBar || !progressPercent) return;
+
+  const loadingMessages = [
+    'Loading Gaming Experience',
+    'Initializing PlayStation Console',
+    'Loading Game Library',
+    'Preparing Gaming Zone',
+    'Almost Ready...'
+  ];
+
+  let progress = 0;
+  const duration = 2500; // 2.5 seconds total
+  const interval = 50; // Update every 50ms
+  const increment = 100 / (duration / interval); // Calculate increment per interval
+
+  // Preloader entrance animation
+  if (typeof gsap !== 'undefined') {
+    gsap.from('.preloader-content', {
+      opacity: 0,
+      scale: 0.8,
+      duration: 0.8,
+      ease: 'power3.out'
+    });
+
+    gsap.from('.preloader-logo', {
+      opacity: 0,
+      y: -30,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 0.3
+    });
+
+    gsap.from('#progressBar', {
+      opacity: 0,
+      width: '0%',
+      duration: 0.5,
+      ease: 'power2.out',
+      delay: 0.8
+    });
+
+    gsap.from('#progressPercent', {
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.6,
+      ease: 'back.out(1.7)',
+      delay: 1
+    });
+
+    gsap.from('.preloader-text', {
+      opacity: 0,
+      y: 20,
+      duration: 0.6,
+      ease: 'power2.out',
+      delay: 1.2
+    });
+
+    gsap.from('.preloader-icons', {
+      opacity: 0,
+      y: 20,
+      duration: 0.6,
+      ease: 'power2.out',
+      delay: 1.4
+    });
+  }
+
+  // Animate progress from 0 to 100%
+  const progressTimer = setInterval(() => {
+    progress += increment;
+    
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(progressTimer);
+      
+      // Update progress bar and percentage
+      progressBar.style.width = progress + '%';
+      progressPercent.textContent = Math.round(progress) + '%';
+      
+      // Change loading message at milestones
+      if (loadingText) {
+        const messageIndex = Math.min(Math.floor(progress / 20), loadingMessages.length - 1);
+        loadingText.textContent = loadingMessages[messageIndex];
+      }
+      
+      // Complete preloader
+      completePreloader();
+    } else {
+      // Update progress bar and percentage
+      progressBar.style.width = progress + '%';
+      progressPercent.textContent = Math.round(progress) + '%';
+      
+      // Change loading message at milestones
+      if (loadingText) {
+        const messageIndex = Math.min(Math.floor(progress / 20), loadingMessages.length - 1);
+        loadingText.textContent = loadingMessages[messageIndex];
+      }
+      
+      // Add pulse effect at certain percentages
+      if (Math.round(progress) % 25 === 0 && typeof gsap !== 'undefined') {
+        gsap.to(progressBar, {
+          scale: 1.02,
+          duration: 0.2,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.inOut'
+        });
+        
+        gsap.to(progressPercent, {
+          scale: 1.2,
+          duration: 0.2,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.inOut'
+        });
+      }
+    }
+  }, interval);
+}
+
+function completePreloader() {
+  const preloader = document.getElementById('preloader');
+  const mainContent = document.getElementById('mainContent');
+  
+  if (!preloader) {
+    preloaderComplete = true;
+    startHeroAnimations();
+    return;
+  }
+
+  // Final animation before hiding
+  if (typeof gsap !== 'undefined') {
+    const tl = gsap.timeline({
+      onComplete: () => {
+        preloaderComplete = true;
+        
+        // Hide preloader
+        preloader.style.display = 'none';
+        
+        // Show main content
+        if (mainContent) {
+          mainContent.style.opacity = '1';
+        }
+        
+        // Start hero animations
+        startHeroAnimations();
+        
+        // Enable scrolling
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Animate preloader out
+    tl.to('.preloader-content', {
+      opacity: 0,
+      scale: 0.9,
+      duration: 0.5,
+      ease: 'power2.in'
+    })
+    .to('#preloader', {
+      opacity: 0,
+      duration: 0.4,
+      ease: 'power2.in'
+    }, '-=0.3');
+  } else {
+    // Fallback if GSAP not available
+    preloader.style.display = 'none';
+    if (mainContent) {
+      mainContent.style.opacity = '1';
+    }
+    preloaderComplete = true;
+    startHeroAnimations();
+    document.body.style.overflow = '';
+  }
+}
+
+
+// Store hero animation function
+let startHeroAnimations = function() {
+  // This will be defined later after DOMContentLoaded
+};
 
 // ============================================
 // MOBILE MENU FUNCTIONS
